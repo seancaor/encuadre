@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Encuadre</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="Cámara de foto y video con guías de composición y puntaje en vivo.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Encuadre">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<video id="video" playsinline muted autoplay aria-hidden="true"></video>
+<main id="app" class="foto">
+ <div id="stage" aria-label="Visor. Toca el sujeto para seguirlo">
+  <div id="frame"><canvas id="out"></canvas><canvas id="aid"></canvas><svg id="ov" aria-hidden="true"></svg><div id="horizon" hidden><i></i></div><div id="flash"></div></div>
+ </div>
+ <header id="top">
+  <div id="status"><span id="fmt">–</span><time id="tc">00:00:00:00</time><span id="stor">–</span></div>
+  <div id="cells" role="toolbar" aria-label="Parámetros de cámara"></div>
+ </header>
+ <section id="free">
+  <div id="msg" aria-live="polite"><div><b id="mT"></b><span id="mS"></span></div><output id="score"></output></div>
+  <div id="scopes"><canvas id="hist" width="220" height="92" aria-label="Histograma"></canvas><button id="mic" aria-label="Silenciar micrófono"><canvas id="vu" width="220" height="28"></canvas></button></div>
+  <div id="drawer" hidden></div>
+ </section>
+ <nav id="tools" aria-label="Ayudas del visor"></nav>
+ <footer id="shoot">
+  <button id="media" aria-label="Medios"></button>
+  <button id="rec" aria-label="Disparar"><i></i></button>
+  <div id="mode" role="group" aria-label="Modo"><button data-m="foto" aria-pressed="true">Foto</button><button data-m="video" aria-pressed="false">Video</button></div>
+ </footer>
+</main>
+<section id="start"><div><svg viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2"><path d="M2 20V2h18M100 2h18v18M118 60v18h-18M20 78H2V60"/><path stroke-opacity=".45" d="M40 8v64M80 8v64M8 27h104M8 53h104"/></g><circle cx="80" cy="27" r="6" fill="#25d07a"/></svg>
+ <h1>Encuadre</h1><p id="startT">Cámara con guías de composición. Toca el sujeto y la app lo sigue mientras buscas el encuadre.</p>
+ <button id="open">Abrir cámara</button><p id="startE" role="alert"></p></div></section>
+<section id="view" class="sheet" hidden aria-label="Medio">
+ <header><button id="vBack">Medios</button><div><b id="vT"></b><span id="vS"></span></div><output id="vScore"></output></header>
+ <div id="vStage"><div id="vFrame"><img id="vImg" alt="" hidden><video id="vVid" playsinline controls loop hidden></video><svg id="vOv"></svg></div></div>
+ <footer id="vFoot"><button id="vSave" class="pri">Guardar en Fotos</button><button id="vG" aria-pressed="true">Guía</button><button id="vDel">Eliminar</button></footer>
+</section>
+<section id="lib" class="sheet" hidden aria-label="Medios"><header><button id="lBack">Cámara</button><div><b>Medios</b><span id="lN"></span></div><i></i></header><div id="grid"></div></section>
+<section id="end" class="sheet" hidden aria-label="Resultado del reto"><div id="endB"><h2>Resultado del reto</h2><output id="endS"></output><p id="endT"></p><div id="endL"></div><button id="endA" class="pri">Otro reto</button><button id="endX">Volver a la cámara</button></div></section>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body></html>
